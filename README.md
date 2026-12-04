@@ -6,21 +6,21 @@
 
 ## The question
 
-Can I guess how someone would rate a movie they haven't seen? I wanted to see if using patterns in people's ratings would get me closer than using averages alone.
+Can I guess how someone would rate a movie they haven't seen? This project tests whether patterns in people's ratings beat simple averages.
 
 ## The idea
 
-I put the ratings in a matrix with one row per user and one column per movie. About 94% of it is empty. If a few shared tastes explain a lot of the ratings, then a low-rank matrix can capture some of those patterns.
+The ratings form a matrix with one row per user and one column per movie. About 94% of it is empty. A low-rank matrix can capture some of the patterns behind the ratings that are there.
 
-I start with a baseline that combines the overall average, how generously a user usually rates, and how well a movie usually does. Then I use singular value decomposition (SVD) to estimate what's left over. I hid about 10% of the ratings before fitting the models and used those ratings to measure the error.
+The baseline combines the overall average with how generously a user usually rates and how well a movie usually does. Singular value decomposition (SVD) estimates what's left over. About 10% of the ratings are held out before fitting the models and used to measure the error.
 
 ## Results
 
-1. **Subtracting the baseline helped.** Filling the gaps with movie averages and then using SVD gave an RMSE of 0.9726 stars at its best rank. SVD on the leftover ratings scored 0.9250 stars at rank 15, which I picked using validation ratings. Iterative SVD reached 0.9206 after 15 rounds at rank 5, with rank 5 picked from the test results.
+1. **Subtracting the baseline helped.** Filling the gaps with movie averages and then using SVD gave an RMSE of 0.9726 stars at its best rank. With rank 15 chosen on validation data, SVD on the differences from the baseline scored 0.9250 stars. Iterative SVD reached 0.9206 after 15 rounds at rank 5, with rank 5 picked from the test results.
 
    ![Test RMSE by rank for the two non-iterative SVD models, with the baseline shown as a dashed line](Figures/rmse_vs_k.png)
 
-2. **Ten ratings changed a few recommendations.** After I added my ratings, the SVD and baseline still shared 9 of their top 10 picks. The SVD raised my predicted rating for *Fargo* by 0.12 stars and lowered *The English Patient* by 0.11 stars.
+2. **Ten ratings changed a few recommendations.** With 10 of my ratings, SVD and the baseline still shared 9 of their top 10 picks. SVD raised my predicted rating for *Fargo* by 0.12 stars and lowered *The English Patient* by 0.11 stars.
 
 ## Limitations
 
@@ -36,7 +36,7 @@ Open any notebook below, click **Open in Colab**, and choose **Runtime → Run a
 4. [Hidden factors and my recommendations](Notebooks/04_what_it_learned_my_ratings.ipynb)
 5. [Model comparison chart](Notebooks/05_hero_figure.ipynb)
 
-I keep the functions I reuse in [evaluate.py](Src/evaluate.py) and [models.py](Src/models.py). If you're using Jupyter locally, install the packages with `pip install -r requirements.txt` first.
+The shared functions are in [evaluate.py](Src/evaluate.py) and [models.py](Src/models.py). If you're using Jupyter locally, install the packages with `pip install -r requirements.txt` first.
 
 ## Data and references
 
